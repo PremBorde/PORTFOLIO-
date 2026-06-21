@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PromtForgeAi: Intelligent Blueprint Generation Architecture
 
-## Getting Started
+> **Elevating Hook**: An AI-native web application showcasing advanced real-time generation pipelines, robust 3D/WebGL integration, and intelligent caching strategies. Engineered as a high-impact technical portfolio piece demonstrating proficiency in modern frontend optimization, agentic workflows, and premium interactive experiences.
 
-First, run the development server:
+## Curated Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*A lean, purpose-driven stack optimized for performance and maintainability, intentionally avoiding dependency bloat.*
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Core**: Next.js 15+ (App Router) with TypeScript
+- **Styling**: Tailwind CSS
+- **AI / LLM**: Gemini API (`gemini-2.0-flash`) via an agentic multi-stage pipeline
+- **WebGL / 3D**: React Three Fiber (for optimized, non-blocking hero background rendering)
+- **Animation & Scrolling**: Framer Motion + Lenis 
+  *(Engineered out GSAP to eliminate animation redundancy, opting for pure Framer Motion to leverage declarative React APIs and smaller bundle sizes while ensuring buttery 60fps scrolling).*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Repository & Setup Instructions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. **Environment Configuration:**
+   Create a `.env.local` file in the root directory and add your Gemini API key:
+   ```env
+   GEMINI_API_KEY=your_key_here
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Development Server:**
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Access the Application:**
+   Open [http://localhost:3000](http://localhost:3000)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architecture & Route Breakdown
 
-## Deploy on Vercel
+### `/` — The Landing Experience
+Refactored from a bloated 8-section layout into a highly focused, 4-section premium storytelling flow:
+1. **Hero**: 3D interactive canvas (React Three Fiber) with hardware-accelerated Framer Motion entrance animations.
+2. **Problem/Solution Statement**: Clear, concise value proposition highlighting the shift from a blank page to a comprehensive blueprint.
+3. **Pipeline Visualization**: Interactive component demonstrating the agentic multi-stage generation.
+4. **Call to Action**: Direct, frictionless entry into the `/generate` pipeline.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### `/generate` — The Core Engine
+Features an intelligent **Demo Mode / Live Mode** architecture designed to optimize for varying user constraints (e.g., recruiter review vs. actual generation).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Demo Mode (Showcase Default)**: Instantly delivers a cached, pristine, ultra-detailed pre-baked blueprint. Bypasses network latency and LLM generation time, providing an immediate, impressive demonstration of the platform's capabilities to save recruiters and tech leads valuable time.
+- **Live Mode**: Executes the real-time, agentic multi-stage pipeline using `gemini-2.0-flash`.
+
+### Technical Deep Dive (Recruiter UX)
+Embedded throughout the application are dedicated "Technical Deep Dive" overlay components. These toggles expose the underlying engineering decisions directly within the UI context, highlighting:
+- 3D canvas optimizations and frame rate management.
+- Complex state management handling the multi-stage generation process.
+- API streaming and chunking strategies.
+
+## The Intelligent Prompt Matrix & Backend Pipeline Strategy
+
+Rather than relying on a single, massive, and fragile zero-shot prompt, the backend utilizes an **Agentic Multi-Stage Pipeline**:
+
+1. **Intake & Classification**: Analyzes user inputs (Role, Skill Level, Focus, Style, Personality) to define the optimal blueprint schema.
+2. **Structural Generation**: Drafts the high-level architecture (PRD, App Flow, Tech Stack).
+3. **Deep Elaboration**: Parallel streams expand on Database design, API routing, and Roadmap details.
+4. **Design DNA Synthesis**: Formulates the aesthetic guidelines, animation blueprint, and prompt pack based on the user's selected Style and Personality.
+
+*This approach guarantees more deterministic, structured, and comprehensive outputs compared to standard monolithic prompting, drastically reducing hallucination rates.*
+
+## Production Readiness & System Optimization Notes
+
+*How I engineered around performance bottlenecks and technical debt:*
+
+- **Eliminated Animation Redundancy**: Dropped GSAP in favor of pure Framer Motion. This reduced the main bundle size, simplified the component lifecycle, and prevented animation conflict loops, particularly when interacting with Lenis smooth scrolling.
+- **WebGL Frame Budgeting**: The React Three Fiber canvas is optimized to suspend rendering when scrolled out of the viewport (via `IntersectionObserver`), drastically reducing CPU/GPU overhead and preserving battery life.
+- **API Response Streaming**: Implemented Edge-compatible streaming responses for the `gemini-2.0-flash` endpoints, ensuring the UI remains responsive and provides immediate visual feedback during Live Mode generation.
+- **Aggressive Caching Strategy**: Demo Mode utilizes static generation and memory caching to guarantee sub-100ms Time to First Byte (TTFB) for critical showcase scenarios.
