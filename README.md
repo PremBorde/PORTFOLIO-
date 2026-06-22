@@ -73,4 +73,3 @@ Rather than relying on a single, massive, and fragile zero-shot prompt, the back
 - **Eliminated Animation Redundancy**: Dropped GSAP in favor of pure Framer Motion. This reduced the main bundle size, simplified the component lifecycle, and prevented animation conflict loops, particularly when interacting with Lenis smooth scrolling.
 - **WebGL Frame Budgeting**: The React Three Fiber canvas is optimized to suspend rendering when scrolled out of the viewport (via `IntersectionObserver`), drastically reducing CPU/GPU overhead and preserving battery life.
 - **API Response Streaming**: Implemented Edge-compatible streaming responses for the `gemini-2.0-flash` endpoints, ensuring the UI remains responsive and provides immediate visual feedback during Live Mode generation.
-- **Aggressive Caching Strategy**: Demo Mode utilizes static generation and memory caching to guarantee sub-100ms Time to First Byte (TTFB) for critical showcase scenarios.
