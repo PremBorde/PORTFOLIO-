@@ -21,23 +21,23 @@ const CERTIFICATIONS = [
     )
   },
   {
-    title: "Transformer Models and BERT",
-    issuer: "Udacity",
+    title: "IBM Skills Network — Prompt Engineering for Everyone",
+    issuer: "IBM Skills Network",
     year: "2025",
-    color: "#00d2ff", // Udacity glowing blue/cyan
+    color: "#00d2ff", // Glowing cyan
     glowColor: "rgba(0, 210, 255, 0.12)",
     borderColor: "rgba(0, 210, 255, 0.2)",
-    skills: ["BERT", "Transformer Architectures", "Attention Mechanics", "NLP PyTorch"],
-    credentialId: "UD-BERT-2025",
+    skills: ["Prompt Engineering", "Few-Shot Prompting", "System Prompts", "LLM Optimization"],
+    credentialId: "IBM-PROMPT-ENG",
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
       </svg>
     )
   },
   {
-    title: "Artificial Intelligence Fundamentals",
-    issuer: "IBM SkillsBuild",
+    title: "IBM — Artificial Intelligence Fundamentals",
+    issuer: "IBM",
     year: "2025",
     color: "#5c7cff", // IBM blue
     glowColor: "rgba(92, 124, 255, 0.12)",
@@ -51,14 +51,14 @@ const CERTIFICATIONS = [
     )
   },
   {
-    title: "AWS Cloud Foundations",
-    issuer: "Coursera (AWS)",
+    title: "Introduction to Information Technology and AWS Cloud",
+    issuer: "AWS Cloud · Coursera",
     year: "2025",
     color: "#ffc837", // AWS orange/yellow
     glowColor: "rgba(255, 200, 55, 0.12)",
     borderColor: "rgba(255, 200, 55, 0.2)",
-    skills: ["AWS Cloud Architectures", "IAM / S3 / EC2", "AWS Shared Responsibility", "Cloud Security"],
-    credentialId: "AWS-CF-COUR",
+    skills: ["AWS Cloud Architectures", "IT Foundations", "IAM & Cloud Security", "EC2 & S3 Services"],
+    credentialId: "AWS-COURSERA-IT",
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />

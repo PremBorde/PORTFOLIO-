@@ -120,8 +120,8 @@ export function FeaturedProjectsSection() {
 
 const PROJECT_IMAGES: Record<string, string> = {
   "DEVSCOPE AI": "/devscope.png",
-  "INSTAINJECT": "/instainject.png",
-  "AI DOCUMENT ANALYSIS": "/aidoc.png",
+  "ZARIA ATELIER": "/zaria.png",
+  "DEHIX BROWSER EXTENSION": "/dehix.png",
   "RESUMEAI MATCHER": "/resumeai.png",
 };
 
@@ -169,6 +169,11 @@ function ProjectCard({
       onMouseEnter={onEnter}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
+      onClick={() => {
+        if (project.link) {
+          window.open(project.link, "_blank", "noopener,noreferrer");
+        }
+      }}
       className="group relative aspect-[16/11] cursor-pointer overflow-hidden rounded-3xl border border-white/10 transition-[border-color,box-shadow] duration-300 will-change-transform"
       style={
         active
@@ -192,39 +197,70 @@ function ProjectCard({
       </div>
 
       {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-95" />
 
       {/* Project info */}
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6">
-        <div className="translate-y-2 opacity-90 transition-all duration-300 group-hover:translate-y-0">
-          <p className="text-lg font-medium text-white">{project.title}</p>
-          <p
-            className="text-xs uppercase tracking-widest text-white/60 transition-colors duration-300"
-            style={active ? { color: accent.title } : undefined}
-          >
-            {project.category}
+      <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-6">
+        <div className="translate-y-1 transition-all duration-300 group-hover:translate-y-0">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="text-lg font-semibold text-white tracking-tight">{project.title}</p>
+              <p
+                className="text-xs uppercase tracking-widest text-white/60 transition-colors duration-300"
+                style={active ? { color: accent.title } : undefined}
+              >
+                {project.category}
+              </p>
+            </div>
+            {/* Quick action buttons */}
+            <div className="flex items-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md transition-colors hover:border-white/40 hover:bg-white/10"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-3 w-3">
+                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                  </svg>
+                  GitHub
+                </a>
+              )}
+              {project.liveDemo && (
+                <a
+                  href={project.liveDemo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/20 px-3 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-md transition-colors hover:bg-emerald-500/30"
+                >
+                  Demo ↗
+                </a>
+              )}
+            </div>
+          </div>
+
+          <p className="mt-2 text-[12px] leading-relaxed text-white/60 line-clamp-2">
+            {project.description}
           </p>
+
           {/* Tags — visible on hover */}
-          <div className="mt-2 flex flex-wrap gap-1.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div className="mt-3 flex flex-wrap gap-1.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] text-white/70 backdrop-blur-sm"
+                className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-white/75 backdrop-blur-sm"
               >
                 {tag}
               </span>
             ))}
           </div>
         </div>
-        <span
-          className="flex h-11 w-11 items-center justify-center rounded-full border bg-white/10 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100"
-          style={active ? { borderColor: accent.border, color: accent.title } : { borderColor: "rgba(255,255,255,0.3)" }}
-        >
-          ↗
-        </span>
       </div>
 
-      <span className="absolute right-6 top-6 text-xs font-medium text-white/60">
+      <span className="absolute right-6 top-6 text-xs font-mono font-medium text-white/60 bg-black/40 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-sm">
         {project.year}
       </span>
     </motion.div>

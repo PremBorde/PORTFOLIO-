@@ -42,8 +42,8 @@ The page layouts follow a precise vertical order to optimize user experience and
 - **Profile Avatar**: `/prem-profile.jpg` (stored in `public/`)
 - **Project Mockup Screenshots** (stored in `public/`):
   - DevScope AI: `/devscope.png`
-  - InstaInject: `/instainject.png`
-  - AI Document Analysis: `/aidoc.png`
+  - Zaria Atelier: `/zaria.png`
+  - DEHIX Browser Extension: `/dehix.png`
   - ResumeAI Matcher: `/resumeai.png`
 
 ---
@@ -53,6 +53,5 @@ Keep the information rendered consistent with the following verified credentials
 - **Location**: Pune, Maharashtra, India
 - **Education**: Bachelor of Engineering (Computer Engineering) at PCET NMIET, Pune (2023 - 2027) | Current CGPA: 8.3/10.
 - **Experience**:
-  - *Dehix* (Software Development Intern): Resume editor, Gemini AI resume analysis, Firebase real-time synchronization, TypeScript APIs.
-  - *Edunet Foundation (IBM SkillsBuild)* (AI & Cloud Intern): ResumeAI matching engine, vector embeddings search, ATS pipeline.
-- **Achievements**: 1st Place at BackForge 2026 Backend Engineering Hackathon; Team Leader at Smart India Hackathon (SIH 2025).
+  - *Dehix* (Full Stack Intern, Jan 2026 – May 2026): ATS Checker, Resume Editor, real-time Chat/Messaging, Notifications, User Profiles, Dashboards, REST APIs, Firebase sync, 50+ commits across Frontend, Admin, Backend, and Chrome Extension.
+- **Achievements**: 1st Place at BackForge 2026 Backend Engineering Hackathon; Team Leader for 5-person team at Smart India Hackathon (SIH 2024 & 2025).

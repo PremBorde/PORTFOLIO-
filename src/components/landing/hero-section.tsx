@@ -149,31 +149,31 @@ function DeveloperIDE() {
                 <span className="text-cyan-400">Name</span>
                 <span>: Prem Borde</span>
                 <span className="text-cyan-400">Role</span>
-                <span>: Full Stack Developer & AI Engineer</span>
+                <span>: Full Stack Developer &amp; AI Engineer</span>
                 <span className="text-cyan-400">Location</span>
                 <span>: Pune, Maharashtra, India</span>
-                <span className="text-cyan-400">Passion</span>
-                <span>: Building scalable web apps and AI-powered solutions</span>
-                <span className="text-cyan-400">Focus</span>
-                <span>: Web Development, AI, Cloud Computing, and System Design</span>
+                <span className="text-cyan-400">Interests</span>
+                <span>: Software Engineering, Backend &amp; Applied AI</span>
+                <span className="text-cyan-400">Summary</span>
+                <span>: Building production web apps, REST APIs, and AI systems with React, Next.js, Node.js, and PostgreSQL.</span>
               </div>
             </div>
 
             <div>
               <span className="text-emerald-400">&gt; skills --list</span>
               <div className="grid grid-cols-[80px_1fr] gap-x-2 mt-1.5 text-white/80">
+                <span className="text-cyan-400">Languages</span>
+                <span>: Java, JavaScript, TypeScript, Python, SQL</span>
                 <span className="text-cyan-400">Frontend</span>
-                <span>: React, Next.js, JavaScript, Tailwind CSS</span>
+                <span>: React, Next.js, HTML, CSS, Tailwind CSS</span>
                 <span className="text-cyan-400">Backend</span>
-                <span>: Node.js, Express.js, FastAPI, Spring Boot (Learning)</span>
-                <span className="text-cyan-400">Database</span>
-                <span>: MongoDB, MySQL</span>
-                <span className="text-cyan-400">Cloud</span>
-                <span>: AWS, Firebase</span>
-                <span className="text-cyan-400">Tools</span>
-                <span>: Git, GitHub, Docker, Postman</span>
-                <span className="text-cyan-400">AI/ML</span>
-                <span>: Prompt Engineering, RAG, AI Integrations</span>
+                <span>: Node.js, Express.js, REST APIs</span>
+                <span className="text-cyan-400">Databases</span>
+                <span>: PostgreSQL, MongoDB, Supabase, Firebase</span>
+                <span className="text-cyan-400">AI / ML</span>
+                <span>: Gemini API, RAG, Prompt Engineering</span>
+                <span className="text-cyan-400">Tools&amp;Auth</span>
+                <span>: Git, Docker, Postman, Prisma, Redis, OAuth</span>
               </div>
             </div>
 
@@ -192,25 +192,26 @@ function DeveloperIDE() {
                 <div>
                   <div className="flex justify-between text-cyan-400 font-semibold">
                     <span>Full Stack Intern</span>
-                    <span className="text-white/40">Jan 2026 - May 2026</span>
+                    <span className="text-white/40">Jan 2026 – May 2026</span>
                   </div>
-                  <div className="text-emerald-300 text-[10px]">Dehix</div>
+                  <div className="text-emerald-300 text-[10px]">Dehix · Remote</div>
                   <ul className="list-disc list-inside mt-1 space-y-1 text-white/70 pl-1">
-                    <li>Improved resume editor & ATS scoring algorithms</li>
-                    <li>Integrated Gemini API for resume parsed analysis</li>
-                    <li>Firebase real-time sync & notifications system</li>
+                    <li>Shipped ATS Checker, Resume Editor, real-time Chat, Notifications, User Profiles &amp; Dashboards</li>
+                    <li>Developed REST APIs, Firebase authentication &amp; real-time data synchronization</li>
+                    <li>Contributed 50+ commits across Frontend, Admin, Backend, and Chrome Extension</li>
                   </ul>
                 </div>
 
                 <div className="border-t border-white/5 pt-2">
                   <div className="flex justify-between text-cyan-400 font-semibold">
-                    <span>AI & Cloud Intern</span>
-                    <span className="text-white/40">Sep 2025 - Oct 2025</span>
+                    <span>Achievements &amp; Leadership</span>
+                    <span className="text-white/40">2024 – 2026</span>
                   </div>
-                  <div className="text-emerald-300 text-[10px]">Edunet Foundation (IBM)</div>
+                  <div className="text-emerald-300 text-[10px]">Hackathons &amp; Production Deployments</div>
                   <ul className="list-disc list-inside mt-1 space-y-1 text-white/70 pl-1">
-                    <li>Built ResumeAI semantic matching engine</li>
-                    <li>Implemented ATS scoring and resume analysis tool</li>
+                    <li>1st Place — BackForge 2026 Backend Engineering Hackathon</li>
+                    <li>Team Leader for 5-person team in Smart India Hackathon (SIH 2024 &amp; 2025)</li>
+                    <li>Built and deployed multiple AI-powered full-stack applications with LLMs &amp; REST APIs</li>
                   </ul>
                 </div>
               </div>
@@ -231,22 +232,22 @@ function DeveloperIDE() {
                 <div>
                   <div className="flex justify-between text-cyan-400 font-semibold">
                     <span>Bachelor of Engineering</span>
-                    <span className="text-white/40">2023 - 2027</span>
+                    <span className="text-white/40">2023 – 2027</span>
                   </div>
                   <div className="text-emerald-300 text-[10px]">Computer Engineering</div>
                   <div className="text-white/70 mt-1 pl-1">
-                    PCET NMIET, Pune — Current CGPA: 8.29 / 10
+                    PCET NMIET, Pune — Current CGPA: 8.3 / 10
                   </div>
                 </div>
 
                 <div className="border-t border-white/5 pt-2">
                   <div className="flex justify-between text-cyan-400 font-semibold">
-                    <span>HSC (Class XII)</span>
-                    <span className="text-white/40">2021 - 2023</span>
+                    <span>Higher Secondary Certificate (HSC)</span>
+                    <span className="text-white/40">2021 – 2023</span>
                   </div>
                   <div className="text-emerald-300 text-[10px]">Science</div>
                   <div className="text-white/70 mt-1 pl-1">
-                    Dr. D.Y. Patil Junior College — Score: 81.0%
+                    Dr. D.Y. Patil Junior College — Score: 81%
                   </div>
                 </div>
               </div>
@@ -266,11 +267,11 @@ function DeveloperIDE() {
               <ul className="mt-2 space-y-2 text-white/80 pl-1 list-none">
                 <li className="flex items-start gap-2">
                   <span className="text-cyan-400">✔</span>
-                  <span>Oracle Cloud Infrastructure — AI Foundations (2025)</span>
+                  <span>Oracle Cloud Infrastructure — AI Foundations Associate</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-cyan-400">✔</span>
-                  <span>Udacity — Transformer Models and BERT</span>
+                  <span>IBM Skills Network — Prompt Engineering for Everyone</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-cyan-400">✔</span>
@@ -278,7 +279,7 @@ function DeveloperIDE() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-cyan-400">✔</span>
-                  <span>AWS Cloud Foundations — Coursera</span>
+                  <span>AWS Cloud Coursera — Introduction to IT and AWS Cloud</span>
                 </li>
               </ul>
             </div>
@@ -378,7 +379,7 @@ export function HeroSection() {
 
               {/* Bio */}
               <p className="max-w-md text-sm leading-relaxed text-white/55 border-l-2 border-emerald-500/30 pl-4 py-1 text-left">
-                I build scalable web applications and AI-powered systems that solve real-world problems.
+                Computer Engineering student with full-stack internship experience building production web applications, REST APIs, and AI-powered systems.
               </p>
 
               {/* Button Actions */}

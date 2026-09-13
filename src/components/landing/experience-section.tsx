@@ -8,19 +8,18 @@ import { NoiseOverlay, GridLines, FloatingOrb } from "./decor";
 
 const EXPERIENCES = [
   {
-    role: "Software Development Intern",
+    role: "Full Stack Intern",
     company: "Dehix",
     mode: "Remote",
     duration: "Jan 2026 – May 2026",
     color: "#6366f1",
     dotColor: "#818cf8",
     achievements: [
-      "Built and improved the resume editor with rich text and ATS scoring",
-      "Integrated Gemini AI for intelligent resume analysis and feedback",
-      "Implemented Firebase real-time sync and push notifications",
-      "Developed scalable TypeScript APIs with clean component architecture",
+      "Built and shipped the ATS Checker, Resume Editor, real-time Chat/Messaging, Notifications, User Profiles, and Dashboards modules",
+      "Developed and integrated REST APIs, Firebase authentication/data synchronization, and real-time workflows while debugging frontend and backend systems",
+      "Contributed across Frontend, Admin, Backend, and Chrome Extension codebases with 50+ commits and multiple merged pull requests",
     ],
-    tech: ["React", "TypeScript", "Firebase", "Gemini AI"],
+    tech: ["React", "TypeScript", "Node.js", "Firebase", "REST APIs", "Chrome Extension"],
     logo: (
       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 text-xs font-bold font-mono shrink-0">
         Dx
@@ -28,23 +27,22 @@ const EXPERIENCES = [
     ),
   },
   {
-    role: "AI & Cloud Intern",
-    company: "Edunet Foundation",
-    companyDetail: "IBM SkillsBuild",
-    mode: "Remote",
-    duration: "Sep 2025 – Oct 2025",
+    role: "Team Leader & Full-Stack Architect",
+    company: "Smart India Hackathon",
+    companyDetail: "SIH 2024 & 2025",
+    mode: "Team Lead",
+    duration: "2024 – 2025",
     color: "#22d3ee",
     dotColor: "#67e8f9",
     achievements: [
-      "Built ResumeAI semantic matching engine using vector embeddings",
-      "Engineered ATS scoring pipeline with structured LLM responses",
-      "Designed vector search and retrieval layer for career intelligence",
-      "Delivered LLM-powered career insights with RAG architecture",
+      "Led a 5-person engineering team designing and deploying AI-powered full-stack platforms under tight hackathon sprints",
+      "Engineered real-time data flows, intuitive React/Next.js interfaces, and REST API integrations connecting backend services to LLMs",
+      "Spearheaded technical architecture, code reviews, and live final stage demonstrations",
     ],
-    tech: ["Python", "FastAPI", "Vector Search", "LLM", "RAG"],
+    tech: ["React", "Next.js", "Python", "REST APIs", "LLMs"],
     logo: (
       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-bold font-mono shrink-0">
-        IBM
+        SIH
       </div>
     ),
   },
@@ -235,23 +233,35 @@ function AchievementsBlock({ delay }: { delay: number }) {
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className="mb-6"
     >
-      {/* Hackathon win */}
-      <div className="group mb-4 flex items-center gap-4 rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] p-4 backdrop-blur-sm transition-all duration-300 hover:border-amber-500/25 hover:bg-amber-500/[0.07]">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-xl">
-          🏆
+      {/* Hackathon wins and leadership */}
+      <div className="space-y-3 mb-4">
+        <div className="group flex items-center gap-4 rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] p-4 backdrop-blur-sm transition-all duration-300 hover:border-amber-500/25 hover:bg-amber-500/[0.07]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-xl">
+            🏆
+          </div>
+          <div>
+            <p className="text-[13px] font-semibold text-white">1st Place – BackForge 2026</p>
+            <p className="text-[11px] text-white/40 mt-0.5">Backend Engineering Hackathon Champion</p>
+          </div>
         </div>
-        <div>
-          <p className="text-[13px] font-semibold text-white">1st Place – BackForge 2026</p>
-          <p className="text-[11px] text-white/40 mt-0.5">Backend Engineering Hackathon</p>
+
+        <div className="group flex items-center gap-4 rounded-2xl border border-cyan-500/15 bg-cyan-500/[0.04] p-4 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/25 hover:bg-cyan-500/[0.07]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-xl">
+            🚀
+          </div>
+          <div>
+            <p className="text-[13px] font-semibold text-white">Team Leader – SIH 2024 &amp; 2025</p>
+            <p className="text-[11px] text-white/40 mt-0.5">Led 5-Person Team in Smart India Hackathons</p>
+          </div>
         </div>
       </div>
 
       {/* Quick stats row */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { num: "2+", label: "Internships" },
+          { num: "50+", label: "Commits & PRs" },
           { num: "8.3", label: "CGPA" },
-          { num: "5+", label: "Projects" },
+          { num: "1st", label: "Hackathon Win" },
         ].map(({ num, label }) => (
           <div
             key={label}

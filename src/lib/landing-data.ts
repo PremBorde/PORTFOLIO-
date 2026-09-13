@@ -4,58 +4,58 @@ export const CAPABILITY_CARDS = [
   {
     title: "Fullstack Engineering",
     description:
-      "End-to-end development with React, Next.js, TypeScript, Node.js, and FastAPI — from scalable REST APIs to polished, production-ready UIs.",
+      "End-to-end development with React, Next.js, TypeScript, Node.js, Express.js, and Fastify — from scalable REST APIs to polished, responsive production UIs.",
   },
   {
     title: "AI & LLM Integration",
     description:
-      "Building intelligent pipelines with Gemini API, RAG systems using FAISS vector search, ATS scoring engines, and LLM-driven content generation.",
+      "Building intelligent pipelines with Gemini API Function Calling, RAG systems with vector embeddings, ATS scoring engines, and automated developer insights.",
   },
   {
-    title: "Real-time Systems",
+    title: "Real-time & Extension Systems",
     description:
-      "Firebase-powered live data sync, WebSocket architectures, Redis caching strategies, and low-latency real-time notifications at scale.",
+      "Firebase authentication and live data synchronization, Chrome MV3 extension architecture, WebSockets, and low-latency notifications across micro-frontends.",
   },
   {
-    title: "Web3 & DeFi Frontend",
+    title: "Database & Concurrency",
     description:
-      "Decentralized trading UIs with MetaMask integration, session-key 1-click execution, live account tracking, and responsive Web3 patterns.",
+      "Engineered concurrency-safe inventory using atomic PostgreSQL updates and Prisma transactions, MongoDB schemas, and Supabase integrations.",
   },
   {
-    title: "Performance Optimization",
+    title: "Performance & Optimization",
     description:
-      "Redis caching, query optimization, bundle splitting, API response streaming, and systematic state management fixes to maximize system reliability.",
+      "Redis caching layer cutting repeated upstream API calls, query optimization, Docker containerization, Postman testing, and production debugging.",
   },
 ] as const;
 
 export const EXPERIENCE_TIMELINE = [
   {
     year: "2026",
-    role: "DevScope Intern",
+    role: "Full Stack Intern",
     company: "Dehix · Remote",
     description:
-      "Improved production-grade features including a resume editor, ATS scoring system, and real-time chat module. Integrated Google Gemini API for AI-driven resume analysis and personalized recommendations. Implemented real-time notifications using Firebase and contributed to scalable frontend architecture with React and TypeScript.",
+      "Built and shipped the ATS Checker, Resume Editor, real-time Chat/Messaging, Notifications, User Profiles, and Dashboards modules. Developed REST APIs, Firebase authentication and real-time data sync. Contributed across Frontend, Admin, Backend, and Chrome Extension codebases with 50+ commits and merged PRs.",
   },
   {
-    year: "2025",
-    role: "AI & Cloud Intern",
-    company: "Edunet Foundation (IBM SkillsBuild) · Remote",
+    year: "2026",
+    role: "Hackathon Champion & Team Leader",
+    company: "BackForge 2026 & Smart India Hackathon",
     description:
-      "Developed ResumeAI — a semantic resume-job matching system using embeddings and vector search. Built ATS scoring algorithms evaluating resume structure, skills, and impact. Integrated LLM-based automation for generating personalized content and career insights.",
+      "Secured 1st Place at BackForge 2026 Backend Engineering Hackathon. Led a 5-person engineering team in Smart India Hackathon (SIH) 2024 and 2025 building end-to-end platforms.",
   },
   {
-    year: "2025",
-    role: "1st Place — BackForge 2026",
-    company: "Backend Engineering Hackathon",
+    year: "2023 – 2027",
+    role: "B.E. Computer Engineering",
+    company: "PCET NMIET, Pune · CGPA: 8.3 / 10",
     description:
-      "Won first place at BackForge 2026 Backend Engineering Hackathon. Also led a team at Smart India Hackathon (SIH 2025) building an AI-based sports analytics platform.",
+      "Pursuing Bachelor of Engineering in Computer Engineering. Core coursework in Data Structures, Algorithms, Database Management Systems, System Design, and Applied AI.",
   },
   {
-    year: "2023",
-    role: "BE Computer Engineering",
-    company: "PCET NMIET, Pune · CGPA 8.29/10",
+    year: "2021 – 2023",
+    role: "Higher Secondary Certificate (HSC)",
+    company: "Dr. D.Y. Patil Junior College · 81%",
     description:
-      "Currently pursuing Bachelor of Engineering in Computer Engineering (2023–2027). Strong foundation in data structures, system design, databases, and software engineering principles.",
+      "Completed Higher Secondary Certificate in Science with distinction (81%).",
   },
 ] as const;
 
@@ -66,29 +66,35 @@ export const FEATURED_PROJECTS = [
     year: "2026",
     gradient: "linear-gradient(135deg,#1e1b4b,#4338ca,#6366f1)",
     description:
-      "AI-powered SaaS platform that analyzes GitHub profiles and generates recruiter-style developer insights with personalized 30-day roadmaps — powered by Node.js, PostgreSQL, Redis, and Gemini AI.",
-    tags: ["React", "Node.js", "PostgreSQL", "Redis", "Gemini AI"],
-    link: "https://github.com/PremBorde/DevScope",
+      "Full-stack GitHub analytics platform with a deterministic 0–100 scoring engine covering repository quality, activity, technology diversity, popularity, and profile completeness. Features Redis caching and Gemini AI for recruiter-style insights and 30-day roadmaps.",
+    tags: ["React", "Node.js", "Express.js", "PostgreSQL", "Redis", "Gemini API"],
+    github: "https://github.com/PremBorde/DevScope",
+    liveDemo: "https://dev-scope-frontend.vercel.app/",
+    link: "https://dev-scope-frontend.vercel.app/",
   },
   {
-    title: "INSTAINJECT",
-    category: "Web3 / DeFi / Trading Frontend",
+    title: "ZARIA ATELIER",
+    category: "AI / Next.js / E-Commerce Platform",
+    year: "2026",
+    gradient: "linear-gradient(135deg,#18181b,#4f46e5,#9333ea)",
+    description:
+      "Full-stack e-commerce platform with product variants, cart, checkout, order management, authentication, and admin controls. Engineered concurrency-safe inventory using atomic PostgreSQL updates and Prisma transactions, with Gemini Function Calling for grounded product recommendations.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Gemini API"],
+    github: "https://github.com/PremBorde/Boutique_ecommerce",
+    liveDemo: "https://boutique-ecommerce-six.vercel.app/",
+    link: "https://boutique-ecommerce-six.vercel.app/",
+  },
+  {
+    title: "DEHIX BROWSER EXTENSION",
+    category: "Chrome MV3 / Verification / Web3",
     year: "2026",
     gradient: "linear-gradient(135deg,#022c22,#047857,#10b981)",
     description:
-      "Decentralized trading frontend with real-time transaction handling, session-key-based 1-click execution, MetaMask wallet integration, and a responsive low-latency UI.",
-    tags: ["Next.js", "TypeScript", "Web3", "MetaMask", "DeFi"],
-    link: "https://github.com/PremBorde",
-  },
-  {
-    title: "AI DOCUMENT ANALYSIS",
-    category: "AI Infrastructure / RAG",
-    year: "2025",
-    gradient: "linear-gradient(135deg,#0c0a09,#7c2d12,#f97316)",
-    description:
-      "Retrieval-Augmented Generation (RAG) system for querying PDF and DOCX documents via natural language. Built with FAISS vector indexing, semantic chunking, and Gemini API for grounded responses.",
-    tags: ["FastAPI", "FAISS", "Gemini API", "Python", "RAG"],
-    link: "https://github.com/PremBorde",
+      "Chrome MV3 extension enabling freelancer verification through GitHub profile and repository analysis. Integrated Firebase authentication, GitHub OAuth, role-based access control, and smart contract verification with ethers.js.",
+    tags: ["Plasmo", "React", "TypeScript", "Fastify", "MongoDB", "ethers.js"],
+    github: "https://github.com/PremBorde/Dehix-Browser-Extension",
+    liveDemo: null,
+    link: "https://github.com/PremBorde/Dehix-Browser-Extension",
   },
   {
     title: "RESUMEAI MATCHER",
@@ -96,9 +102,11 @@ export const FEATURED_PROJECTS = [
     year: "2025",
     gradient: "linear-gradient(135deg,#1e1b4b,#831843,#ec4899)",
     description:
-      "Semantic resume-job matching system using vector embeddings and ATS scoring algorithms. Evaluates resume structure, skill alignment, and impact to generate actionable insights.",
-    tags: ["Python", "Embeddings", "Vector Search", "LLM", "FastAPI"],
-    link: "https://github.com/PremBorde/ResumeAI",
+      "Semantic resume-job matching system using vector embeddings and ATS scoring algorithms. Evaluates resume structure, skill alignment, and impact to generate actionable insights and recruiter recommendations.",
+    tags: ["Python", "FastAPI", "Vector Search", "Gemini API", "RAG"],
+    github: "https://github.com/PremBorde",
+    liveDemo: null,
+    link: "https://github.com/PremBorde",
   },
 ] as const;
 
