@@ -20,50 +20,59 @@ import {
 
 const PROJECT_ACCENTS = [
   { title: "#22d3ee", glow: "rgba(34,211,238,0.40)", border: "rgba(34,211,238,0.65)" },
-  { title: "#fb7185", glow: "rgba(251,113,133,0.40)", border: "rgba(251,113,133,0.65)" },
-  { title: "#60a5fa", glow: "rgba(96,165,250,0.40)", border: "rgba(96,165,250,0.65)" },
+  { title: "#f5c26b", glow: "rgba(245,194,107,0.38)", border: "rgba(245,194,107,0.65)" },
+  { title: "#fb923c", glow: "rgba(251,146,60,0.40)", border: "rgba(251,146,60,0.65)" },
   { title: "#fbbf24", glow: "rgba(251,191,36,0.40)", border: "rgba(251,191,36,0.65)" },
   { title: "#34d399", glow: "rgba(52,211,153,0.40)", border: "rgba(52,211,153,0.65)" },
 ] as const;
 
 function SplitTitle({ title, color }: { title: string; color: string }) {
-  const letters = title.split("");
+  const words = title.split(" ");
+  let charOffset = 0;
+  const totalChars = title.length;
 
   return (
     <motion.h3
       initial="hidden"
       animate="visible"
       exit="exit"
-      className="flex flex-wrap justify-center gap-[0.02em] px-6 text-center text-[clamp(2.1rem,4.2vw,3.75rem)] font-extrabold uppercase leading-[1] tracking-tight drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]"
+      className="flex flex-wrap justify-center gap-x-[0.3em] gap-y-1 px-6 text-center text-[clamp(1.9rem,3.6vw,3.25rem)] font-extrabold uppercase leading-[1.05] tracking-tight drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]"
       aria-label={title}
     >
-      {letters.map((char, index) => (
-        <span key={`${title}-${index}`} className="inline-block overflow-hidden pb-0.5">
-          <motion.span
-            className="inline-block"
-            style={{ color }}
-            variants={{
-              hidden: { y: "115%" },
-              visible: {
-                y: 0,
-                transition: {
-                  duration: 0.28,
-                  delay: index * 0.015,
-                  ease: [0.22, 1, 0.36, 1],
-                },
-              },
-              exit: {
-                y: "-115%",
-                transition: {
-                  duration: 0.18,
-                  delay: (letters.length - 1 - index) * 0.008,
-                  ease: [0.55, 0, 1, 0.45],
-                },
-              },
-            }}
-          >
-            {char === " " ? "\u00A0" : char}
-          </motion.span>
+      {words.map((word, wordIdx) => (
+        <span key={`${title}-w-${wordIdx}`} className="inline-flex whitespace-nowrap">
+          {word.split("").map((char, i) => {
+            const idx = charOffset++;
+            return (
+              <span key={`${title}-${wordIdx}-${i}`} className="inline-block overflow-hidden pb-0.5">
+                <motion.span
+                  className="inline-block"
+                  style={{ color }}
+                  variants={{
+                    hidden: { y: "115%" },
+                    visible: {
+                      y: 0,
+                      transition: {
+                        duration: 0.28,
+                        delay: idx * 0.015,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    },
+                    exit: {
+                      y: "-115%",
+                      transition: {
+                        duration: 0.18,
+                        delay: (totalChars - 1 - idx) * 0.008,
+                        ease: [0.55, 0, 1, 0.45],
+                      },
+                    },
+                  }}
+                >
+                  {char}
+                </motion.span>
+              </span>
+            );
+          })}
         </span>
       ))}
     </motion.h3>
@@ -76,7 +85,7 @@ function ProjectVisualBackground({ project }: { project: FeaturedProject }) {
       <img
         src={project.image}
         alt={project.title}
-        className="h-full w-full object-cover object-top opacity-45 transition-opacity duration-300 group-hover:opacity-70"
+        className="h-full w-full object-cover object-top opacity-45 transition-opacity duration-300 group-hover:opacity-40"
       />
     );
   }
@@ -407,7 +416,7 @@ function ProjectCard({
       </div>
 
       {/* Gradient overlay — stronger contrast so text & SplitTitle never look faint */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/25 opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/30 opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
 
       {/* Earlier SplitTitle hover reveal — scoped cleanly inside card so it never clips */}
       <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center pb-20 md:flex">
@@ -446,7 +455,7 @@ function ProjectCard({
             </div>
 
             {/* Quick action buttons */}
-            <div className="flex items-center gap-2 opacity-90 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
+            <div className="flex items-center gap-2 opacity-95 transition-opacity duration-300 group-hover:opacity-100">
               {project.github && (
                 <a
                   href={project.github}

@@ -146,9 +146,9 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       "Human-approved remediation and recovery verification",
     ],
     tags: ["React.js", "React Flow", "Node.js", "Express.js", "Docker", "Prometheus", "Loki", "Grafana", "Gemini"],
-    github: null,
+    github: "https://github.com/PremBorde/Intelligent-AIOps",
     liveDemo: null,
-    link: null,
+    link: "https://github.com/PremBorde/Intelligent-AIOps",
   },
   {
     number: "05",
