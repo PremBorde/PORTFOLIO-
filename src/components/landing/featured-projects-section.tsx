@@ -19,11 +19,11 @@ import {
 } from "lucide-react";
 
 const PROJECT_ACCENTS = [
-  { title: "#67e8f9", glow: "rgba(34,211,238,0.35)", border: "rgba(34,211,238,0.55)" },
-  { title: "#c4b5fd", glow: "rgba(167,139,250,0.35)", border: "rgba(167,139,250,0.55)" },
-  { title: "#a5b4fc", glow: "rgba(129,140,248,0.35)", border: "rgba(129,140,248,0.55)" },
-  { title: "#fcd34d", glow: "rgba(245,158,11,0.35)", border: "rgba(245,158,11,0.55)" },
-  { title: "#6ee7b7", glow: "rgba(52,211,153,0.35)", border: "rgba(52,211,153,0.55)" },
+  { title: "#22d3ee", glow: "rgba(34,211,238,0.40)", border: "rgba(34,211,238,0.65)" },
+  { title: "#fb7185", glow: "rgba(251,113,133,0.40)", border: "rgba(251,113,133,0.65)" },
+  { title: "#60a5fa", glow: "rgba(96,165,250,0.40)", border: "rgba(96,165,250,0.65)" },
+  { title: "#fbbf24", glow: "rgba(251,191,36,0.40)", border: "rgba(251,191,36,0.65)" },
+  { title: "#34d399", glow: "rgba(52,211,153,0.40)", border: "rgba(52,211,153,0.65)" },
 ] as const;
 
 function SplitTitle({ title, color }: { title: string; color: string }) {
@@ -34,7 +34,7 @@ function SplitTitle({ title, color }: { title: string; color: string }) {
       initial="hidden"
       animate="visible"
       exit="exit"
-      className="flex flex-wrap justify-center gap-[0.02em] px-4 text-center text-[clamp(1.5rem,3vw,2.6rem)] font-bold uppercase leading-[1.05] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
+      className="flex flex-wrap justify-center gap-[0.02em] px-6 text-center text-[clamp(2.1rem,4.2vw,3.75rem)] font-extrabold uppercase leading-[1] tracking-tight drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)]"
       aria-label={title}
     >
       {letters.map((char, index) => (
@@ -406,11 +406,11 @@ function ProjectCard({
         <div className="absolute inset-0 bg-grid-lines opacity-20" />
       </div>
 
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/15 opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
+      {/* Gradient overlay — stronger contrast so text & SplitTitle never look faint */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/25 opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
 
       {/* Earlier SplitTitle hover reveal — scoped cleanly inside card so it never clips */}
-      <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center pb-14 md:flex">
+      <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center pb-20 md:flex">
         <AnimatePresence mode="wait">
           {active && <SplitTitle key={project.title} title={project.title} color={accent.title} />}
         </AnimatePresence>
@@ -431,14 +431,14 @@ function ProjectCard({
         <div className="translate-y-1 transition-all duration-300 group-hover:translate-y-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-lg font-semibold tracking-tight text-white">
+              <p className="text-xl font-bold tracking-tight text-white">
                 {project.title}
-                <span className="ml-2 text-xs font-normal text-white/55">
+                <span className="ml-2 text-sm font-medium text-white/75">
                   — {project.subtitle}
                 </span>
               </p>
               <p
-                className="text-xs uppercase tracking-widest text-white/60 transition-colors duration-300"
+                className="text-xs font-semibold uppercase tracking-widest text-white/75 transition-colors duration-300"
                 style={active ? { color: accent.title } : undefined}
               >
                 {project.category}
@@ -483,7 +483,7 @@ function ProjectCard({
             </div>
           </div>
 
-          <p className="mt-2 line-clamp-2 max-w-3xl text-[12px] leading-relaxed text-white/65">
+          <p className="mt-2 line-clamp-2 max-w-3xl text-[13px] leading-relaxed text-white/85">
             {project.description}
           </p>
 
