@@ -10,21 +10,6 @@ const HeroScene = dynamic(
   { ssr: false, loading: () => null }
 );
 
-const TECH_BADGES = [
-  { label: "React", color: "rgba(99,102,241,0.3)" },
-  { label: "Next.js", color: "rgba(255,255,255,0.12)" },
-  { label: "TypeScript", color: "rgba(59,130,246,0.3)" },
-  { label: "Node.js", color: "rgba(52,211,153,0.3)" },
-  { label: "FastAPI", color: "rgba(52,211,153,0.25)" },
-  { label: "Gemini AI", color: "rgba(251,191,36,0.25)" },
-  { label: "PostgreSQL", color: "rgba(96,165,250,0.25)" },
-  { label: "Firebase", color: "rgba(251,146,60,0.28)" },
-  { label: "Docker", color: "rgba(34,211,238,0.25)" },
-  { label: "Python", color: "rgba(99,102,241,0.22)" },
-  { label: "FAISS", color: "rgba(192,132,252,0.25)" },
-  { label: "Redis", color: "rgba(248,113,113,0.28)" },
-];
-
 function detectWebGL() {
   if (typeof window === "undefined") return false;
   try {
@@ -33,7 +18,7 @@ function detectWebGL() {
       window.WebGLRenderingContext &&
       (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
     );
-  } catch (e) {
+  } catch {
     return false;
   }
 }
@@ -149,13 +134,13 @@ function DeveloperIDE() {
                 <span className="text-cyan-400">Name</span>
                 <span>: Prem Borde</span>
                 <span className="text-cyan-400">Role</span>
-                <span>: Full Stack Developer &amp; AI Engineer</span>
+                <span>: AI &amp; Full-Stack Developer</span>
                 <span className="text-cyan-400">Location</span>
                 <span>: Pune, Maharashtra, India</span>
-                <span className="text-cyan-400">Interests</span>
-                <span>: Software Engineering, Backend &amp; Applied AI</span>
+                <span className="text-cyan-400">Exploring</span>
+                <span>: Google ADK, Multi-Agent Systems, Advanced RAG, FastAPI</span>
                 <span className="text-cyan-400">Summary</span>
-                <span>: Building production web apps, REST APIs, and AI systems with React, Next.js, Node.js, and PostgreSQL.</span>
+                <span>: Computer Engineering student at NMIET, Pune (2023–2027) building intelligent, scalable web apps with Full-Stack, Generative AI &amp; Agentic systems.</span>
               </div>
             </div>
 
@@ -163,17 +148,15 @@ function DeveloperIDE() {
               <span className="text-emerald-400">&gt; skills --list</span>
               <div className="grid grid-cols-[80px_1fr] gap-x-2 mt-1.5 text-white/80">
                 <span className="text-cyan-400">Languages</span>
-                <span>: Java, JavaScript, TypeScript, Python, SQL</span>
+                <span>: JavaScript, TypeScript, SQL, Python</span>
                 <span className="text-cyan-400">Frontend</span>
-                <span>: React, Next.js, HTML, CSS, Tailwind CSS</span>
+                <span>: React.js, Next.js, HTML, CSS, Tailwind CSS, Bootstrap</span>
                 <span className="text-cyan-400">Backend</span>
-                <span>: Node.js, Express.js, REST APIs</span>
+                <span>: Node.js, Express.js, FastAPI, REST APIs, Prisma, NextAuth, Firebase Auth</span>
                 <span className="text-cyan-400">Databases</span>
-                <span>: PostgreSQL, MongoDB, Supabase, Firebase</span>
-                <span className="text-cyan-400">AI / ML</span>
-                <span>: Gemini API, RAG, Prompt Engineering</span>
-                <span className="text-cyan-400">Tools&amp;Auth</span>
-                <span>: Git, Docker, Postman, Prisma, Redis, OAuth</span>
+                <span>: PostgreSQL, MySQL, MongoDB, SQLite, Redis</span>
+                <span className="text-cyan-400">AI &amp; Tools</span>
+                <span>: Gemini API, LangGraph, LangChain, Git, GitHub, Docker, Postman, Vercel</span>
               </div>
             </div>
 
@@ -191,14 +174,14 @@ function DeveloperIDE() {
               <div className="mt-2 space-y-3 text-white/80">
                 <div>
                   <div className="flex justify-between text-cyan-400 font-semibold">
-                    <span>Full Stack Intern</span>
-                    <span className="text-white/40">Jan 2026 – May 2026</span>
+                    <span>Full Stack Developer Intern</span>
+                    <span className="text-white/40">Jan 2026 – Apr 2026</span>
                   </div>
                   <div className="text-emerald-300 text-[10px]">Dehix · Remote</div>
                   <ul className="list-disc list-inside mt-1 space-y-1 text-white/70 pl-1">
-                    <li>Shipped ATS Checker, Resume Editor, real-time Chat, Notifications, User Profiles &amp; Dashboards</li>
-                    <li>Developed REST APIs, Firebase authentication &amp; real-time data synchronization</li>
-                    <li>Contributed 50+ commits across Frontend, Admin, Backend, and Chrome Extension</li>
+                    <li>Built ATS scoring and resume editing features with Gemini for personalized improvements</li>
+                    <li>Delivered profiles, dashboards, real-time messaging &amp; notifications using Firebase Auth and sync</li>
+                    <li>Contributed 50+ commits across 4 codebases and multiple merged pull requests</li>
                   </ul>
                 </div>
 
@@ -247,7 +230,17 @@ function DeveloperIDE() {
                   </div>
                   <div className="text-emerald-300 text-[10px]">Science</div>
                   <div className="text-white/70 mt-1 pl-1">
-                    Dr. D.Y. Patil Junior College — Score: 81%
+                    Dr. D. Y. Patil Junior College — Score: 81%
+                  </div>
+                </div>
+
+                <div className="border-t border-white/5 pt-2">
+                  <div className="flex justify-between text-cyan-400 font-semibold">
+                    <span>Secondary School Certificate (SSC)</span>
+                    <span className="text-white/40">2021</span>
+                  </div>
+                  <div className="text-white/70 mt-1 pl-1">
+                    Wisdom English High School — Score: 90.40%
                   </div>
                 </div>
               </div>
@@ -370,17 +363,22 @@ export function HeroSection() {
               </div>
 
               {/* Subtitle */}
-              <h2 className="text-lg font-medium leading-tight mb-4">
-                Full Stack Developer{" "}
+              <h2 className="text-lg font-medium leading-tight mb-3">
+                AI &amp; Full-Stack{" "}
                 <span className="bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-                  & AI Engineer
+                  Developer
                 </span>
               </h2>
 
               {/* Bio */}
-              <p className="max-w-md text-sm leading-relaxed text-white/55 border-l-2 border-emerald-500/30 pl-4 py-1 text-left">
-                Computer Engineering student with full-stack internship experience building production web applications, REST APIs, and AI-powered systems.
-              </p>
+              <div className="max-w-md border-l-2 border-emerald-500/30 pl-4 py-1 text-left space-y-1.5">
+                <p className="text-xs font-medium text-emerald-300/90 tracking-wide">
+                  Building intelligent systems. Engineering scalable solutions.
+                </p>
+                <p className="text-sm leading-relaxed text-white/55">
+                  I build intelligent, scalable web applications by combining modern full-stack technologies, Generative AI, and agentic systems.
+                </p>
+              </div>
 
               {/* Button Actions */}
               <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-4">

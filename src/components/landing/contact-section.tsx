@@ -80,18 +80,18 @@ export function ContactSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="text-[clamp(2rem,7vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-gradient"
+              className="text-[clamp(2rem,6vw,4.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-gradient"
             >
-              LET&apos;S BUILD
+              LET&apos;S BUILD SOMETHING
             </motion.h2>
             <motion.h2
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="text-[clamp(2rem,7vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-white/60"
+              className="text-[clamp(2rem,6vw,4.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-white/60"
             >
-              TOGETHER.
+              MEANINGFUL.
             </motion.h2>
 
             <motion.div
@@ -102,9 +102,9 @@ export function ContactSection() {
               className="mt-6 space-y-2"
             >
               <p className="max-w-lg text-base text-white/45 md:text-lg">
-                I&apos;m actively looking for full-time or internship opportunities.
-                Whether it&apos;s a full-stack role, AI engineering position, or an
-                exciting open-source collaboration — I&apos;d love to talk.
+                I&apos;m open to internships, full-time opportunities,
+                collaborations, and exciting projects in AI and Full-Stack
+                Development. Feel free to connect with me!
               </p>
               <div className="flex flex-wrap gap-4 pt-2 text-sm">
                 <a

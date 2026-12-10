@@ -2,25 +2,26 @@
 
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { CAPABILITY_CARDS } from "@/lib/landing-data";
+import { CAPABILITY_CARDS, CURRENTLY_EXPLORING } from "@/lib/landing-data";
+import { Badge } from "@/components/ui/badge";
 import { GridLines, FloatingOrb, NoiseOverlay } from "./decor";
 
-const CARD_ICONS = ["⚡", "🤖", "🔄", "🌐", "🚀"] as const;
+const CARD_ICONS = ["⚡", "🤖", "🗄️", "🛡️", "🧩"] as const;
 
 const CARD_ACCENTS = [
   "from-violet-500/20 to-indigo-500/20",
   "from-amber-500/20 to-orange-500/20",
-  "from-cyan-500/20 to-blue-500/20",
   "from-emerald-500/20 to-teal-500/20",
+  "from-cyan-500/20 to-blue-500/20",
   "from-rose-500/20 to-pink-500/20",
 ] as const;
 
 const SKILL_TAGS: Record<number, string[]> = {
-  0: ["React", "Next.js", "TypeScript", "Node.js", "FastAPI", "PostgreSQL"],
-  1: ["Gemini API", "FAISS", "RAG", "LLM", "Embeddings", "Python"],
-  2: ["Firebase", "WebSockets", "Redis", "n8n", "REST APIs"],
-  3: ["Web3", "MetaMask", "DeFi", "TypeScript", "Wallet Connect"],
-  4: ["Docker", "Redis Caching", "Postman", "Git", "Performance"],
+  0: ["JavaScript", "TypeScript", "Python", "React.js", "Next.js", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "Node.js", "Express.js", "FastAPI"],
+  1: ["Gemini API", "LangGraph", "LangChain", "RAG", "FAISS", "BM25", "Function Calling", "Prompt Engineering"],
+  2: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Redis", "Prisma", "NextAuth", "Firebase Auth"],
+  3: ["Docker", "Prometheus", "Loki", "Grafana", "Git", "GitHub", "Postman", "Vercel"],
+  4: ["Plasmo", "Chrome MV3", "REST APIs", "SSE Streaming", "Real-Time Sync"],
 };
 
 function TiltCard({
@@ -161,6 +162,30 @@ export function CapabilitiesSection() {
             className="md:col-span-2"
           />
         </div>
+
+        {/* Currently Exploring strip using shadcn Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-4 backdrop-blur-sm"
+        >
+          <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
+            Currently Exploring
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {CURRENTLY_EXPLORING.map((topic) => (
+              <Badge
+                key={topic}
+                className="cursor-default border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/70 hover:border-cyan-400/40 hover:text-cyan-200"
+              >
+                {topic}
+              </Badge>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

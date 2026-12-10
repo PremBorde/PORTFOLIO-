@@ -2,16 +2,28 @@
 
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FEATURED_PROJECTS } from "@/lib/landing-data";
+import { FEATURED_PROJECTS, type FeaturedProject } from "@/lib/landing-data";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DotGrid, NoiseOverlay } from "./decor";
-
-type Project = (typeof FEATURED_PROJECTS)[number];
+import {
+  Activity,
+  Bot,
+  CheckCircle2,
+  ExternalLink,
+  GitBranch,
+  Layers,
+  Sparkles,
+  X,
+} from "lucide-react";
 
 const PROJECT_ACCENTS = [
-  { title: "#c7d2fe", glow: "rgba(129,140,248,0.35)", border: "rgba(129,140,248,0.55)" },
+  { title: "#67e8f9", glow: "rgba(34,211,238,0.35)", border: "rgba(34,211,238,0.55)" },
+  { title: "#c4b5fd", glow: "rgba(167,139,250,0.35)", border: "rgba(167,139,250,0.55)" },
+  { title: "#a5b4fc", glow: "rgba(129,140,248,0.35)", border: "rgba(129,140,248,0.55)" },
+  { title: "#fcd34d", glow: "rgba(245,158,11,0.35)", border: "rgba(245,158,11,0.55)" },
   { title: "#6ee7b7", glow: "rgba(52,211,153,0.35)", border: "rgba(52,211,153,0.55)" },
-  { title: "#fdba74", glow: "rgba(251,146,60,0.35)", border: "rgba(251,146,60,0.55)" },
-  { title: "#f9a8d4", glow: "rgba(236,72,153,0.35)", border: "rgba(236,72,153,0.55)" },
 ] as const;
 
 function SplitTitle({ title, color }: { title: string; color: string }) {
@@ -22,11 +34,11 @@ function SplitTitle({ title, color }: { title: string; color: string }) {
       initial="hidden"
       animate="visible"
       exit="exit"
-      className="flex flex-wrap justify-center gap-[0.02em] px-6 text-center text-[clamp(2.5rem,7vw,6rem)] font-semibold uppercase leading-[0.95] tracking-tight"
+      className="flex flex-wrap justify-center gap-[0.02em] px-4 text-center text-[clamp(1.5rem,3vw,2.6rem)] font-bold uppercase leading-[1.05] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
       aria-label={title}
     >
       {letters.map((char, index) => (
-        <span key={`${title}-${index}`} className="inline-block overflow-hidden pb-1">
+        <span key={`${title}-${index}`} className="inline-block overflow-hidden pb-0.5">
           <motion.span
             className="inline-block"
             style={{ color }}
@@ -35,16 +47,16 @@ function SplitTitle({ title, color }: { title: string; color: string }) {
               visible: {
                 y: 0,
                 transition: {
-                  duration: 0.32,
-                  delay: index * 0.022,
+                  duration: 0.28,
+                  delay: index * 0.015,
                   ease: [0.22, 1, 0.36, 1],
                 },
               },
               exit: {
                 y: "-115%",
                 transition: {
-                  duration: 0.22,
-                  delay: (letters.length - 1 - index) * 0.012,
+                  duration: 0.18,
+                  delay: (letters.length - 1 - index) * 0.008,
                   ease: [0.55, 0, 1, 0.45],
                 },
               },
@@ -58,8 +70,79 @@ function SplitTitle({ title, color }: { title: string; color: string }) {
   );
 }
 
+function ProjectVisualBackground({ project }: { project: FeaturedProject }) {
+  if (project.image) {
+    return (
+      <img
+        src={project.image}
+        alt={project.title}
+        className="h-full w-full object-cover object-top opacity-45 transition-opacity duration-300 group-hover:opacity-70"
+      />
+    );
+  }
+
+  if (project.number === "01") {
+    return (
+      <div
+        className="relative flex h-full w-full flex-col justify-between p-6"
+        style={{ background: project.gradient }}
+      >
+        <div className="absolute inset-0 bg-[#070812]/78" />
+        <div className="relative z-10 flex items-center justify-between pt-8 font-mono text-[11px] text-cyan-300/80">
+          <span className="inline-flex items-center gap-1.5">
+            <Bot className="h-3.5 w-3.5" />
+            agentic-rag-pipeline
+          </span>
+          <span className="rounded-full border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-0.5 text-[10px]">
+            SSE Streaming
+          </span>
+        </div>
+        <div className="relative z-10 mb-24 grid grid-cols-2 gap-2.5 font-mono text-[11px] opacity-75 transition-opacity duration-300 group-hover:opacity-25">
+          <div className="rounded-xl border border-cyan-400/25 bg-black/50 p-2.5 text-cyan-100">
+            <p className="text-[10px] text-cyan-400/80">HYBRID RETRIEVAL</p>
+            <p className="mt-0.5 font-semibold">FAISS + BM25</p>
+          </div>
+          <div className="rounded-xl border border-indigo-400/25 bg-black/50 p-2.5 text-indigo-100">
+            <p className="text-[10px] text-indigo-400/80">WORKFLOW</p>
+            <p className="mt-0.5 font-semibold">LangGraph + HITL</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="relative flex h-full w-full flex-col justify-between p-6"
+      style={{ background: project.gradient }}
+    >
+      <div className="absolute inset-0 bg-[#09070c]/80" />
+      <div className="relative z-10 flex items-center justify-between pt-8 font-mono text-[11px] text-amber-300/85">
+        <span className="inline-flex items-center gap-1.5">
+          <Activity className="h-3.5 w-3.5" />
+          aiops-observability
+        </span>
+        <span className="rounded-full border border-amber-400/25 bg-amber-500/10 px-2.5 py-0.5 text-[10px]">
+          Human-Approved RCA
+        </span>
+      </div>
+      <div className="relative z-10 mb-20 grid grid-cols-2 gap-2.5 font-mono text-[11px] opacity-80 transition-opacity duration-300 group-hover:opacity-30">
+        <div className="rounded-xl border border-amber-400/25 bg-black/50 p-3 text-amber-100">
+          <p className="text-[10px] text-amber-400/80">TELEMETRY</p>
+          <p className="mt-0.5 font-semibold">Prometheus + Loki</p>
+        </div>
+        <div className="rounded-xl border border-orange-400/25 bg-black/50 p-3 text-orange-100">
+          <p className="text-[10px] text-orange-400/80">DIAGNOSIS</p>
+          <p className="mt-0.5 font-semibold">Gemini + 8 Runbooks</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function FeaturedProjectsSection() {
   const [active, setActive] = useState<number | null>(null);
+  const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);
 
   return (
     <section id="projects" className="relative overflow-hidden px-6 py-16">
@@ -67,9 +150,9 @@ export function FeaturedProjectsSection() {
       <NoiseOverlay />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-violet-400">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-violet-400">
               Selected Work
             </p>
             <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
@@ -77,70 +160,199 @@ export function FeaturedProjectsSection() {
               <span className="text-gradient">speak for themselves.</span>
             </h2>
           </div>
-          <p className="max-w-xs text-sm text-white/45">
-            A selection of{" "}
-            <span className="text-emerald-400/80">production-grade work</span>{" "}
-            I&apos;ve designed, engineered, and shipped.
+          <p className="max-w-sm text-sm leading-relaxed text-white/50">
+            Five engineering builds across{" "}
+            <span className="text-emerald-400/90">
+              Agentic AI, Full-Stack, Analytics, and DevOps
+            </span>
+            . Hover to preview or click to inspect details.
           </p>
         </div>
 
-        <div className="relative">
-          {/* Ochi-style giant active title overlay */}
-          <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center md:flex">
-            <AnimatePresence mode="wait">
-              {active !== null && (
-                <SplitTitle
-                  key={FEATURED_PROJECTS[active].title}
-                  title={FEATURED_PROJECTS[active].title}
-                  color={PROJECT_ACCENTS[active]?.title ?? "#ffffff"}
-                />
-              )}
-            </AnimatePresence>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {FEATURED_PROJECTS.map((project, index) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                index={index}
-                accent={PROJECT_ACCENTS[index] ?? PROJECT_ACCENTS[0]}
-                active={active === index}
-                dimmed={active !== null && active !== index}
-                onEnter={() => setActive(index)}
-                onLeave={() => setActive(null)}
-              />
-            ))}
-          </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {FEATURED_PROJECTS.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={index}
+              isFlagship={index === 0}
+              accent={PROJECT_ACCENTS[index] ?? PROJECT_ACCENTS[0]}
+              active={active === index}
+              dimmed={active !== null && active !== index}
+              onEnter={() => setActive(index)}
+              onLeave={() => setActive(null)}
+              onInspect={() => setSelectedProject(project)}
+            />
+          ))}
         </div>
       </div>
+
+      {/* Interactive shadcn Card + Tabs Project Detail Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl"
+            >
+              <Card className="border-white/15 bg-[#0a0a10]/95 shadow-2xl">
+                <CardHeader className="border-b border-white/10 pb-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-semibold text-cyan-400">
+                          {selectedProject.number}
+                        </span>
+                        <Badge className="cursor-default border-violet-500/30 bg-violet-500/15 px-2.5 py-0.5 text-[11px] text-violet-200">
+                          {selectedProject.priority}
+                        </Badge>
+                        <Badge className="cursor-default border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-white/60">
+                          {selectedProject.category}
+                        </Badge>
+                      </div>
+                      <CardTitle className="text-xl md:text-2xl">
+                        {selectedProject.title}{" "}
+                        <span className="font-normal text-white/65">
+                          — {selectedProject.subtitle}
+                        </span>
+                      </CardTitle>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(null)}
+                      aria-label="Close project details"
+                      className="rounded-full border border-white/10 bg-white/[0.04] p-2 text-white/60 transition-colors hover:border-white/25 hover:text-white"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <p className="pt-2 text-sm leading-relaxed text-white/65">
+                    {selectedProject.description}
+                  </p>
+                </CardHeader>
+
+                <CardContent className="pt-5">
+                  <Tabs defaultValue="features" className="w-full">
+                    <TabsList className="w-full justify-start border-white/10 bg-white/[0.03] p-1">
+                      <TabsTrigger value="features" className="gap-1.5 text-xs">
+                        <Sparkles className="h-3.5 w-3.5" />
+                        Key Features
+                      </TabsTrigger>
+                      <TabsTrigger value="stack" className="gap-1.5 text-xs">
+                        <Layers className="h-3.5 w-3.5" />
+                        Tech Stack ({selectedProject.tags.length})
+                      </TabsTrigger>
+                    </TabsList>
+
+                    <TabsContent value="features" className="mt-4">
+                      <ul className="space-y-2.5">
+                        {selectedProject.features.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-start gap-2.5 text-sm text-white/80"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </TabsContent>
+
+                    <TabsContent value="stack" className="mt-4">
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProject.tags.map((tag) => (
+                          <Badge
+                            key={tag}
+                            className="cursor-default border-white/12 bg-white/[0.05] px-3 py-1 text-xs text-white/80"
+                          >
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {selectedProject.github ? (
+                        <a
+                          href={selectedProject.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white/30 hover:bg-white/10"
+                        >
+                          GitHub Repository
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2 text-xs text-white/40">
+                          GitHub: Link pending
+                        </span>
+                      )}
+                      {selectedProject.liveDemo ? (
+                        <a
+                          href={selectedProject.liveDemo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/20 px-4 py-2 text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/30"
+                        >
+                          Live Demo
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2 text-xs text-white/40">
+                          Live Demo: Not available
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(null)}
+                      className="text-xs text-white/45 transition-colors hover:text-white"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
 
-const PROJECT_IMAGES: Record<string, string> = {
-  "DEVSCOPE AI": "/devscope.png",
-  "ZARIA ATELIER": "/zaria.png",
-  "DEHIX BROWSER EXTENSION": "/dehix.png",
-  "RESUMEAI MATCHER": "/resumeai.png",
-};
-
 function ProjectCard({
   project,
   index,
+  isFlagship,
   accent,
   active,
   dimmed,
   onEnter,
   onLeave,
+  onInspect,
 }: {
-  project: Project;
+  project: FeaturedProject;
   index: number;
+  isFlagship: boolean;
   accent: (typeof PROJECT_ACCENTS)[number];
   active: boolean;
   dimmed: boolean;
   onEnter: () => void;
   onLeave: () => void;
+  onInspect: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -161,50 +373,70 @@ function ProjectCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      animate={{ opacity: dimmed ? 0.35 : 1, filter: dimmed ? "blur(2px)" : "blur(0px)" }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.65, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      animate={{
+        opacity: dimmed ? 0.35 : 1,
+        filter: dimmed ? "blur(2px)" : "blur(0px)",
+      }}
       onMouseEnter={onEnter}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      onClick={() => {
-        if (project.link) {
-          window.open(project.link, "_blank", "noopener,noreferrer");
-        }
-      }}
-      className="group relative aspect-[16/11] cursor-pointer overflow-hidden rounded-3xl border border-white/10 transition-[border-color,box-shadow] duration-300 will-change-transform"
+      onClick={onInspect}
+      className={`group relative cursor-pointer overflow-hidden rounded-3xl border border-white/10 transition-[border-color,box-shadow] duration-300 will-change-transform ${
+        isFlagship ? "md:col-span-2 aspect-[16/10] md:aspect-auto md:h-[300px]" : "aspect-[16/11]"
+      }`}
       style={
         active
           ? {
               borderColor: accent.border,
-              boxShadow: `0 0 70px ${accent.glow}`,
+              boxShadow: `0 0 60px ${accent.glow}`,
             }
           : undefined
       }
     >
+      {/* Magnetic inner background */}
       <div
         ref={ref}
-        className="absolute inset-0 scale-105 transition-transform duration-700 ease-out group-hover:scale-111"
+        className="absolute inset-0 scale-105 transition-transform duration-700 ease-out group-hover:scale-110"
       >
-        <img
-          src={PROJECT_IMAGES[project.title] || ""}
-          alt={project.title}
-          className="w-full h-full object-cover opacity-45 transition-opacity duration-300 group-hover:opacity-75"
-        />
+        <ProjectVisualBackground project={project} />
         <div className="absolute inset-0 bg-grid-lines opacity-20" />
       </div>
 
       {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-95" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/15 opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
 
-      {/* Project info */}
-      <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-6">
+      {/* Earlier SplitTitle hover reveal — scoped cleanly inside card so it never clips */}
+      <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center pb-14 md:flex">
+        <AnimatePresence mode="wait">
+          {active && <SplitTitle key={project.title} title={project.title} color={accent.title} />}
+        </AnimatePresence>
+      </div>
+
+      {/* Top badges */}
+      <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-5">
+        <Badge className="cursor-default border-white/15 bg-black/55 px-3 py-1 font-mono text-[11px] font-semibold text-white/90 backdrop-blur-md">
+          {project.number} · {project.priority}
+        </Badge>
+        <span className="rounded-full border border-white/10 bg-black/45 px-2.5 py-0.5 font-mono text-[10px] text-white/55 backdrop-blur-md">
+          {project.year}
+        </span>
+      </div>
+
+      {/* Bottom project info */}
+      <div className="absolute inset-x-0 bottom-0 z-30 flex flex-col justify-end p-6">
         <div className="translate-y-1 transition-all duration-300 group-hover:translate-y-0">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-lg font-semibold text-white tracking-tight">{project.title}</p>
+              <p className="text-lg font-semibold tracking-tight text-white">
+                {project.title}
+                <span className="ml-2 text-xs font-normal text-white/55">
+                  — {project.subtitle}
+                </span>
+              </p>
               <p
                 className="text-xs uppercase tracking-widest text-white/60 transition-colors duration-300"
                 style={active ? { color: accent.title } : undefined}
@@ -212,19 +444,18 @@ function ProjectCard({
                 {project.category}
               </p>
             </div>
+
             {/* Quick action buttons */}
-            <div className="flex items-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div className="flex items-center gap-2 opacity-90 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
               {project.github && (
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md transition-colors hover:border-white/40 hover:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/65 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md transition-colors hover:border-white/40 hover:bg-white/10"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-3 w-3">
-                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                  </svg>
+                  <GitBranch className="h-3 w-3" />
                   GitHub
                 </a>
               )}
@@ -236,13 +467,23 @@ function ProjectCard({
                   onClick={(e) => e.stopPropagation()}
                   className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/20 px-3 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-md transition-colors hover:bg-emerald-500/30"
                 >
-                  Demo ↗
+                  Live Demo ↗
                 </a>
               )}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onInspect();
+                }}
+                className="inline-flex items-center gap-1 rounded-full border border-cyan-500/40 bg-cyan-500/15 px-3 py-1 text-[11px] font-medium text-cyan-200 backdrop-blur-md transition-colors hover:bg-cyan-500/25"
+              >
+                Details →
+              </button>
             </div>
           </div>
 
-          <p className="mt-2 text-[12px] leading-relaxed text-white/60 line-clamp-2">
+          <p className="mt-2 line-clamp-2 max-w-3xl text-[12px] leading-relaxed text-white/65">
             {project.description}
           </p>
 
@@ -251,7 +492,7 @@ function ProjectCard({
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-white/75 backdrop-blur-sm"
+                className="rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 text-[10px] text-white/75 backdrop-blur-sm"
               >
                 {tag}
               </span>
@@ -259,10 +500,6 @@ function ProjectCard({
           </div>
         </div>
       </div>
-
-      <span className="absolute right-6 top-6 text-xs font-mono font-medium text-white/60 bg-black/40 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-sm">
-        {project.year}
-      </span>
     </motion.div>
   );
 }

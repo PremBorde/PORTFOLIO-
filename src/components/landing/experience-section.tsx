@@ -6,43 +6,34 @@ import { NoiseOverlay, GridLines, FloatingOrb } from "./decor";
 
 // ── Data ────────────────────────────────────────────────────────────────────
 
-const EXPERIENCES = [
+const EXPERIENCES: {
+  role: string;
+  company: string;
+  companyDetail?: string;
+  mode: string;
+  duration: string;
+  color: string;
+  dotColor: string;
+  achievements: string[];
+  tech: string[];
+  logo: React.ReactNode;
+}[] = [
   {
-    role: "Full Stack Intern",
+    role: "Full Stack Developer Intern",
     company: "Dehix",
     mode: "Remote",
-    duration: "Jan 2026 – May 2026",
+    duration: "Jan 2026 – Apr 2026",
     color: "#6366f1",
     dotColor: "#818cf8",
     achievements: [
-      "Built and shipped the ATS Checker, Resume Editor, real-time Chat/Messaging, Notifications, User Profiles, and Dashboards modules",
-      "Developed and integrated REST APIs, Firebase authentication/data synchronization, and real-time workflows while debugging frontend and backend systems",
-      "Contributed across Frontend, Admin, Backend, and Chrome Extension codebases with 50+ commits and multiple merged pull requests",
+      "Built ATS scoring and resume editing features and integrated Gemini to analyze resumes and suggest personalized improvements",
+      "Delivered profiles, dashboards, real-time messaging, and notifications, with Firebase handling authentication and data synchronization",
+      "Contributed 50+ commits across 4 codebases and multiple merged pull requests through feature development, API testing, and debugging",
     ],
-    tech: ["React", "TypeScript", "Node.js", "Firebase", "REST APIs", "Chrome Extension"],
+    tech: ["React.js", "TypeScript", "Node.js", "Firebase Auth", "REST APIs", "Gemini API"],
     logo: (
       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 text-xs font-bold font-mono shrink-0">
         Dx
-      </div>
-    ),
-  },
-  {
-    role: "Team Leader & Full-Stack Architect",
-    company: "Smart India Hackathon",
-    companyDetail: "SIH 2024 & 2025",
-    mode: "Team Lead",
-    duration: "2024 – 2025",
-    color: "#22d3ee",
-    dotColor: "#67e8f9",
-    achievements: [
-      "Led a 5-person engineering team designing and deploying AI-powered full-stack platforms under tight hackathon sprints",
-      "Engineered real-time data flows, intuitive React/Next.js interfaces, and REST API integrations connecting backend services to LLMs",
-      "Spearheaded technical architecture, code reviews, and live final stage demonstrations",
-    ],
-    tech: ["React", "Next.js", "Python", "REST APIs", "LLMs"],
-    logo: (
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-bold font-mono shrink-0">
-        SIH
       </div>
     ),
   },
@@ -67,7 +58,7 @@ const EDUCATION = [
   {
     degree: "HSC – Science (XII)",
     field: "",
-    institution: "Dr. D.Y. Patil Junior College",
+    institution: "Dr. D. Y. Patil Junior College",
     grade: "81%",
     duration: "2021 – 2023",
     status: "Completed",
@@ -76,6 +67,21 @@ const EDUCATION = [
     logo: (
       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/10 text-violet-400 text-[10px] font-bold font-mono shrink-0">
         XII
+      </div>
+    ),
+  },
+  {
+    degree: "SSC (X)",
+    field: "",
+    institution: "Wisdom English High School",
+    grade: "90.40%",
+    duration: "2021",
+    status: "Completed",
+    statusColor: "text-white/30",
+    color: "#38bdf8",
+    logo: (
+      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-400 text-[10px] font-bold font-mono shrink-0">
+        X
       </div>
     ),
   },
@@ -221,6 +227,35 @@ function EducationCard({ item, index }: { item: typeof EDUCATION[0]; index: numb
 
 // ── Right Col: Achievement + Stats Block ────────────────────────────────────
 
+function QuickStatsRow({ delay }: { delay: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      className="grid grid-cols-3 gap-3 mt-4"
+    >
+      {[
+        { num: "50+", label: "Commits & PRs" },
+        { num: "8.3", label: "CGPA" },
+        { num: "1st", label: "Hackathon Win" },
+      ].map(({ num, label }) => (
+        <div
+          key={label}
+          className="rounded-xl border border-white/6 bg-white/[0.02] p-3 text-center backdrop-blur-sm"
+        >
+          <p className="text-xl font-bold text-white tracking-tight">{num}</p>
+          <p className="mt-0.5 text-[10px] text-white/35 uppercase tracking-wide">{label}</p>
+        </div>
+      ))}
+    </motion.div>
+  );
+}
+
 function AchievementsBlock({ delay }: { delay: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
@@ -231,46 +266,26 @@ function AchievementsBlock({ delay }: { delay: number }) {
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-6"
+      className="grid grid-cols-1 gap-4 md:grid-cols-2"
     >
-      {/* Hackathon wins and leadership */}
-      <div className="space-y-3 mb-4">
-        <div className="group flex items-center gap-4 rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] p-4 backdrop-blur-sm transition-all duration-300 hover:border-amber-500/25 hover:bg-amber-500/[0.07]">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-xl">
-            🏆
-          </div>
-          <div>
-            <p className="text-[13px] font-semibold text-white">1st Place – BackForge 2026</p>
-            <p className="text-[11px] text-white/40 mt-0.5">Backend Engineering Hackathon Champion</p>
-          </div>
+      <div className="group flex items-center gap-4 rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] p-4 backdrop-blur-sm transition-all duration-300 hover:border-amber-500/25 hover:bg-amber-500/[0.07]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-xl">
+          🏆
         </div>
-
-        <div className="group flex items-center gap-4 rounded-2xl border border-cyan-500/15 bg-cyan-500/[0.04] p-4 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/25 hover:bg-cyan-500/[0.07]">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-xl">
-            🚀
-          </div>
-          <div>
-            <p className="text-[13px] font-semibold text-white">Team Leader – SIH 2024 &amp; 2025</p>
-            <p className="text-[11px] text-white/40 mt-0.5">Led 5-Person Team in Smart India Hackathons</p>
-          </div>
+        <div>
+          <p className="text-[13px] font-semibold text-white">1st Place – BackForge 2026</p>
+          <p className="text-[11px] text-white/40 mt-0.5">Won with team DevCore · Backend Engineering Hackathon</p>
         </div>
       </div>
 
-      {/* Quick stats row */}
-      <div className="grid grid-cols-3 gap-3">
-        {[
-          { num: "50+", label: "Commits & PRs" },
-          { num: "8.3", label: "CGPA" },
-          { num: "1st", label: "Hackathon Win" },
-        ].map(({ num, label }) => (
-          <div
-            key={label}
-            className="rounded-xl border border-white/6 bg-white/[0.02] p-3 text-center backdrop-blur-sm"
-          >
-            <p className="text-xl font-bold text-white tracking-tight">{num}</p>
-            <p className="mt-0.5 text-[10px] text-white/35 uppercase tracking-wide">{label}</p>
-          </div>
-        ))}
+      <div className="group flex items-center gap-4 rounded-2xl border border-cyan-500/15 bg-cyan-500/[0.04] p-4 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/25 hover:bg-cyan-500/[0.07]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-xl">
+          🚀
+        </div>
+        <div>
+          <p className="text-[13px] font-semibold text-white">Team Leader – SIH 2024 &amp; 2025</p>
+          <p className="text-[11px] text-white/40 mt-0.5">Led 5-Person Team in Smart India Hackathons</p>
+        </div>
       </div>
     </motion.div>
   );
@@ -316,27 +331,31 @@ export function ExperienceSection() {
         </motion.div>
 
         {/* ── Two-column layout ── */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[3fr_2fr] items-start">
 
-          {/* ── LEFT: Work Experience ── */}
+          {/* ── LEFT: Work Experience + Quick Stats ── */}
           <div>
             <ColLabel>Work Experience</ColLabel>
             {EXPERIENCES.map((exp, i) => (
               <ExperienceCard key={i} item={exp} index={i} />
             ))}
+            <QuickStatsRow delay={0.15} />
           </div>
 
-          {/* ── RIGHT: Education + Achievements ── */}
+          {/* ── RIGHT: Education ── */}
           <div>
-            <ColLabel>Achievements</ColLabel>
-            <AchievementsBlock delay={0.1} />
-
             <ColLabel>Education</ColLabel>
             {EDUCATION.map((edu, i) => (
               <EducationCard key={i} item={edu} index={i} />
             ))}
           </div>
 
+        </div>
+
+        {/* ── Full-width Achievements Row ── */}
+        <div className="mt-8">
+          <ColLabel>Achievements &amp; Leadership</ColLabel>
+          <AchievementsBlock delay={0.1} />
         </div>
       </div>
     </section>

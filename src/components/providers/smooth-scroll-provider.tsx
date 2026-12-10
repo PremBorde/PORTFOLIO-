@@ -2,10 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollProviderProps {
   children: React.ReactNode;
@@ -27,15 +23,10 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       prevent: (node) => Boolean(node.closest("[data-lenis-prevent]")),
     });
     lenisRef.current = lenis;
-    if (typeof window !== "undefined") {
-      (window as any).lenis = lenis;
-    }
-
-    lenis.on("scroll", ScrollTrigger.update);
+    window.__lenis = lenis;
 
     const refreshScroll = () => {
       lenis.resize();
-      ScrollTrigger.refresh();
     };
 
     const observer = new ResizeObserver(refreshScroll);
@@ -56,9 +47,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       window.removeEventListener("load", refreshScroll);
       lenis.destroy();
       lenisRef.current = null;
-      if (typeof window !== "undefined") {
-        (window as any).lenis = null;
-      }
+      window.__lenis = null;
     };
   }, []);
 

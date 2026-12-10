@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const GREETINGS = [
@@ -47,21 +47,27 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   const startRef = useRef<number>(0);
   const rafRef   = useRef<number>(0);
 
-  // Progress bar via rAF — runs for totalDuration ms then stops
-  const tickProgress = useCallback(() => {
-    const p = Math.min((Date.now() - startRef.current) / totalDuration, 1);
-    setProgress(p);
-    if (p < 1) rafRef.current = requestAnimationFrame(tickProgress);
-  }, [totalDuration]);
-
   useEffect(() => {
     let cancelled = false;
+
+    const tickProgress = () => {
+      const p = Math.min((Date.now() - startRef.current) / totalDuration, 1);
+      setProgress(p);
+      if (p < 1 && !cancelled) rafRef.current = requestAnimationFrame(tickProgress);
+    };
 
     async function sleep(ms: number) {
       return new Promise<void>((res) => setTimeout(res, ms));
     }
 
     async function run() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        await sleep(0);
+        if (cancelled) return;
+        setLifting(true);
+        onComplete();
+        return;
+      }
       // ── 1. Initial black-screen breath ────────────────────────────────────
       await sleep(INITIAL_DELAY);
       if (cancelled) return;

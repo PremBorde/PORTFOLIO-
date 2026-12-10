@@ -35,9 +35,10 @@ const ibmMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Prem Borde | Full Stack Developer & AI Engineer",
+  metadataBase: new URL("https://portfolio-sigma-ecru-t3blzakbrl.vercel.app"),
+  title: "Prem Borde | AI & Full-Stack Developer",
   description:
-    "Portfolio of Prem Borde — Full Stack Developer from Pune, India. Specialising in React, Next.js, FastAPI, Gemini AI, real-time systems, RAG pipelines, and Web3 frontends.",
+    "Portfolio of Prem Borde — AI & Full-Stack Developer from Pune, India. Specialising in React, Next.js, FastAPI, LangGraph, Gemini AI, RAG pipelines, and DevOps.",
 };
 
 export default function RootLayout({
